@@ -4,6 +4,8 @@ from django.utils import timezone
 from django.utils.dateparse import parse_date, parse_datetime
 from rest_framework.response import Response
 
+
+
 CAMPOS_USUARIO = ["first_name", "last_name", "email", "password"]
 
 

@@ -25,6 +25,9 @@ class MaestrosAll(generics.CreateAPIView):
     # Necesita permisos de autenticación de usuario para poder acceder a la petición
     permission_classes = (permissions.IsAuthenticated,)
     def get(self, request, *args, **kwargs):
+        if rol_de(request.user) != ROL_ADMIN:
+            return prohibido("Solo un administrador puede consultar la lista de maestros")
+
         maestros = Maestros.objects.filter(user__is_active=True).order_by("id")
         lista = MaestroSerializer(maestros, many=True).data
         return Response(lista, 200)

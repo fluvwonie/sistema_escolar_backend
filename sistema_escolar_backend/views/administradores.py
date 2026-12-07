@@ -23,7 +23,10 @@ class AdminAll(generics.CreateAPIView):
     permission_classes = (permissions.IsAuthenticated,)
     # Invocamos la petición GET para obtener todos los administradores
     def get(self, request, *args, **kwargs):
-        admin = Administradores.objects.filter(user__is_active = True).order_by("id")
+        if rol_de(request.user) != ROL:
+            return prohibido(SOLO_ADMIN)
+
+        admin = Administradores.objects.filter(user__is_active=True).order_by("id")
         lista = AdminSerializer(admin, many=True).data
         return Response(lista, 200)
 

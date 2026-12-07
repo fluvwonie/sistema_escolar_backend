@@ -57,3 +57,18 @@ sistema_fcc_api/migrations
 # Upload data
 /uploadData
 .DS_Store
+
+
+# Configuraciones locales y credenciales
+my.cnf
+.env
+.env.*
+!.env.example
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Archivos locales
+__pycache__/
